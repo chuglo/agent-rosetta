@@ -1,0 +1,320 @@
+{
+  "antigravity": {
+    "id": "antigravity",
+    "name": "Google Antigravity",
+    "short": "Antigravity",
+    "vendor": "Google",
+    "badgeClass": "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+    "dotClass": "bg-blue-500",
+    "version": "App v2.43.1 · CLI v1.6.7",
+    "surfaces": "App, Mobile (Android/iOS), Web, CLI (agy), VS Code / VS 2026 / Eclipse / JetBrains / Zed / Xcode, Python SDK",
+    "models": "Gemini 4 Neon (daily driver, 512K ctx), Gemini 4 Carbon (deep architecture/audits), Gemini Helium (fast/free default), Gemini 4 Hydrogen, Orchestrator (auto planner+executor), Claude Opus/Sonnet 5.5",
+    "rulesFiles": "AGENTS.md, GEMINI.md (always active), .agents/rules/*.md (YAML trigger: always_on | glob | model_decision | manual), .agents/skills/<name>/SKILL.md, hooks.json, mcp_config.json",
+    "chaining": "Yes — chain consecutive commands before your prompt (e.g., /plan /grill-me Design the retry queue)",
+    "shortcuts": [
+      {
+        "keys": "Alt + S",
+        "desc": "Open live /swarm board full screen in CLI"
+      },
+      {
+        "keys": "Alt + J",
+        "desc": "Jump from main prompt to next subagent awaiting approval"
+      },
+      {
+        "keys": "Alt + [ / ]",
+        "desc": "Open Agent View & cycle split/list/single layouts"
+      },
+      {
+        "keys": "Alt + X",
+        "desc": "Dismiss finished swarm status row"
+      },
+      {
+        "keys": "F5",
+        "desc": "Start/stop voice dictation in CLI"
+      },
+      {
+        "keys": "Esc",
+        "desc": "Interrupt the active CLI turn. Esc twice clears the prompt or, when idle and empty, opens transcript mode or the rewind picker"
+      }
+    ],
+    "traps": [
+      "Active /swarm workers, coordinator, and @verifier burn shared quota concurrently (idle workers sleep for free). If a worker hits quota, it pauses instead of auto-resuming.",
+      "Several agy sessions in one checkout can conflict over the same files — give each its own Git worktree."
+    ],
+    "updateCmds": [
+      "/changelog",
+      "agy changelog",
+      "agy update"
+    ],
+    "links": [
+      {
+        "label": "Slash Commands Docs",
+        "url": "https://antigravity.google/docs/slash-commands/"
+      },
+      {
+        "label": "Official Changelog",
+        "url": "https://antigravity.google/docs/changelog/"
+      },
+      {
+        "label": "CLI CHANGELOG.md",
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md"
+      },
+      {
+        "label": "Antigravity Blog",
+        "url": "https://antigravity.google/blog/"
+      }
+    ],
+    "lastVerified": "2026-12-31"
+  },
+  "claude": {
+    "id": "claude",
+    "name": "Claude Code",
+    "short": "Claude Code",
+    "vendor": "Anthropic",
+    "badgeClass": "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+    "dotClass": "bg-amber-500",
+    "version": "CLI v2.1.358",
+    "surfaces": "Terminal CLI (claude), Desktop App (Code tab), Web/Cloud (claude.ai/code), IDE extensions (VS Code/JetBrains), Mobile Remote Control",
+    "models": "Claude Fable 5.2 (1M ctx, $8/$40 Mtok; may need usage credits), Claude Opus 5.6 (1M ctx, $4/$20 Mtok), Claude Sonnet 5.6 (1M ctx, $2/$10 Mtok), Haiku 4.5/5.5, opusplan. Effort defaults to medium (/effort low..xhigh/max/auto).",
+    "rulesFiles": "CLAUDE.md (or AGENTS.md when no project CLAUDE.md or CLAUDE.local.md exists; configurable), CLAUDE.local.md, ~/.claude/CLAUDE.md, .claude/rules/*.md (paths: frontmatter), .claude/skills/<name>/SKILL.md, .claude/agents/*.md, .claude/workflows/*.js, MEMORY.md (200-line/25KB cap), REVIEW.md",
+    "chaining": "Yes — chain up to 6 skills at the start of a message (/skill-a /skill-b do XYZ)",
+    "shortcuts": [
+      {
+        "keys": "Shift + Tab",
+        "desc": "Cycle permission modes (Default → AcceptEdits → Plan → Auto). Bypass appears before Auto only if you enabled it at startup; it skips nearly all checks, so use it only in an isolated container or VM"
+      },
+      {
+        "keys": "Esc + Esc",
+        "desc": "Open rewind menu (on empty prompt) to roll back code & chat"
+      },
+      {
+        "keys": "Shift + Up/Down",
+        "desc": "Step reasoning effort level up/down mid-session"
+      },
+      {
+        "keys": "Alt/Opt + P",
+        "desc": "Switch model without clearing current prompt"
+      },
+      {
+        "keys": "Alt/Opt + T",
+        "desc": "Toggle extended thinking on older models (always on for Opus/Sonnet/Haiku 5.5+ and Fable); Alt/Opt + O toggles /fast mode"
+      },
+      {
+        "keys": "Ctrl + B / Ctrl + S",
+        "desc": "Background a running Bash command or agent / Stash & restore draft prompt"
+      }
+    ],
+    "traps": [
+      "MEMORY.md silently truncates above 200 lines or 25KB — watch for the /status warning.",
+      "Upgrading from Opus/Sonnet 5.5 to 5.6 resets saved effort to medium and clears saved auto-compact windows.",
+      "Resuming one session in two terminals can lose messages — use --fork-session.",
+      "Plugin subagents silently ignore hooks, mcpServers, and permissionMode frontmatter for security."
+    ],
+    "updateCmds": [
+      "claude update",
+      "/changelog",
+      "/restart",
+      "claude --version"
+    ],
+    "links": [
+      {
+        "label": "Official Docs",
+        "url": "https://code.claude.com/docs/en/overview"
+      },
+      {
+        "label": "Official Changelog",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "label": "GitHub Releases",
+        "url": "https://github.com/anthropics/claude-code/releases"
+      },
+      {
+        "label": "Best Practices",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ],
+    "lastVerified": "2026-12-31"
+  },
+  "codex": {
+    "id": "codex",
+    "name": "OpenAI Codex",
+    "short": "OpenAI Codex",
+    "vendor": "OpenAI",
+    "badgeClass": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+    "dotClass": "bg-emerald-500",
+    "version": "CLI v0.180.0",
+    "surfaces": "Terminal CLI (codex), ChatGPT Desktop App (codex app), IDE Extension (VS Code/Cursor/Windsurf), separate JetBrains and Xcode integrations, Codex Cloud (chatgpt.com/codex), Web, Mobile",
+    "models": "GPT-6.3 Astra (complex/Persistent mode; default for new chats on eligible accounts with no model configured), GPT-6.2 Sol (everyday work), GPT-6.1 Terra, GPT-6 Luna, local OSS (--oss --local-provider ollama|lmstudio). Ultra mode uses subagents to work on parts of a task in parallel.",
+    "rulesFiles": "~/.codex/AGENTS.override.md, AGENTS.md (walked Git root → cwd, 32 KiB default cap), .codex/config.toml, $CODEX_HOME/<profile>.config.toml, ~/.codex/rules/ (execpolicy)",
+    "chaining": "Queue slash commands mid-turn by pressing Tab (runs on next turn); Enter injects steering into the active turn. In a Persistent-mode turn, Tab steers instead of queuing.",
+    "shortcuts": [
+      {
+        "keys": "Shift + Tab",
+        "desc": "Toggle Default ↔ Plan mode (when idle)"
+      },
+      {
+        "keys": "Esc + Esc",
+        "desc": "Edit previous user message and fork chat from that point"
+      },
+      {
+        "keys": "Tab vs Enter",
+        "desc": "While running: Tab queues next turn; Enter steers active turn. In a Persistent-mode turn, Tab steers instead of queuing"
+      },
+      {
+        "keys": "!command",
+        "desc": "Run local shell command under active sandbox/approval policy"
+      },
+      {
+        "keys": "Ctrl + O / Alt + R",
+        "desc": "Copy latest response / Toggle raw scrollback for clean copy"
+      },
+      {
+        "keys": "F8",
+        "desc": "Toggle voice input (/voice)"
+      }
+    ],
+    "traps": [
+      "v0.180.0 defaults eligible workspace-write sessions to automatic approval review — use /approve for one-shot retries or /permissions <profile-id> --reviewer=user. The reviewer is a model and can miss a risk, so keep the sandbox narrow.",
+      "No built-in /release-notes slash command (closed as not planned) — check GitHub Releases.",
+      "Codex CLI and the IDE extension have no Scheduled Tasks UI — use the Desktop App or Web. Update stale GPT-5.5 automations to gpt-6.2-sol."
+    ],
+    "updateCmds": [
+      "codex update",
+      "codex doctor",
+      "/debug-config"
+    ],
+    "links": [
+      {
+        "label": "Developer Commands Docs",
+        "url": "https://learn.chatgpt.com/docs/developer-commands"
+      },
+      {
+        "label": "GitHub Releases",
+        "url": "https://github.com/openai/codex/releases"
+      },
+      {
+        "label": "Codex Cookbook",
+        "url": "https://developers.openai.com/cookbook/topic/codex"
+      }
+    ],
+    "lastVerified": "2026-12-31"
+  },
+  "cursor": {
+    "id": "cursor",
+    "name": "Grok Build (formerly Cursor)",
+    "short": "Grok Build",
+    "vendor": "SpaceXSI",
+    "badgeClass": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+    "dotClass": "bg-indigo-500",
+    "version": "Desktop v3.36 · TUI v2.0.31",
+    "surfaces": "Agents Window (desktop), Terminal UI (grok; legacy: cursor-agent), Web, Cloud Agents, Automations (cursor.com/automations), @Build in Slack, Teams, Linear and Bitbucket, @cursor on GitHub",
+    "models": "Grok 4.7 and Composer 2.5 on every paid plan; Claude, Gemini, GPT and Auto routing on Premium and higher. /best-of-n runs one task on several models side by side.",
+    "rulesFiles": ".cursor/rules/*.mdc (4 activation modes: Always Apply, Apply Intelligently, Globs, Manual; plain .md ignored in Agents Window), .grok/rules/*.md (TUI), AGENTS.md, .cursor/commands/*.md (no frontmatter)",
+    "chaining": "Not documented. Skills and custom commands share the / menu; use the qualified form, such as /local:commit, if names collide.",
+    "shortcuts": [
+      {
+        "keys": "Shift + Tab",
+        "desc": "Cycle modes: Agent → Plan → Ask → Auto (when available) → Always-approve. Always-approve skips permission prompts, including for rm and git push, so check the status line before you continue"
+      },
+      {
+        "keys": "@file / @rule",
+        "desc": "Attach files, folders, docs, or manual rules in chat"
+      },
+      {
+        "keys": "@Build / @cursor",
+        "desc": "Start a Cloud Agent: @Build in Slack, Teams, Linear or Bitbucket, @cursor on a GitHub PR or issue"
+      }
+    ],
+    "traps": [
+      "Plain .md files in .cursor/rules/ are ignored by Agents Window (must be .mdc with frontmatter) but ARE loaded in Terminal UI — use AGENTS.md if you want plain Markdown everywhere.",
+      "@file mentions inside a rule are pointers, not inlined — paste anything that must always be in context directly into the rule body.",
+      "Multiplayer Cloud Agents run under team service accounts and do not load personal secrets, files, or personal skills."
+    ],
+    "updateCmds": [
+      "grok update",
+      "/release-notes",
+      "https://grok.com/product/build/changelog/rss.xml"
+    ],
+    "links": [
+      {
+        "label": "TUI Modes & Commands",
+        "url": "https://docs.grok.com/build/modes-and-commands"
+      },
+      {
+        "label": "Agents Window Skills",
+        "url": "https://docs.grok.com/build/agents-window/skills"
+      },
+      {
+        "label": "Agents Window Rules",
+        "url": "https://docs.grok.com/build/agents-window/rules"
+      },
+      {
+        "label": "Official Changelog",
+        "url": "https://grok.com/product/build/changelog"
+      },
+      {
+        "label": "Changelog RSS Feed",
+        "url": "https://grok.com/product/build/changelog/rss.xml"
+      }
+    ],
+    "lastVerified": "2026-12-31"
+  },
+  "gemini-cli": {
+    "id": "gemini-cli",
+    "name": "Gemini CLI (OSS)",
+    "short": "Gemini CLI",
+    "vendor": "Google (Apache 2.0)",
+    "badgeClass": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
+    "dotClass": "bg-teal-500",
+    "version": "v0.74.1 stable",
+    "surfaces": "Terminal CLI (@google/gemini-cli). Maintained for Gemini Code Assist Standard/Enterprise and paid API or Vertex keys; free, AI Pro and Ultra users moved to Antigravity CLI on Jun 18, 2026.",
+    "models": "Auto (Gemini 3: Pro/Flash routing), Auto (Gemini 2.5), Manual, plus experimental local Gemma 3 1B router (gemini gemma setup, ~100ms local classification)",
+    "rulesFiles": "GEMINI.md (hierarchical + @file.md imports; customizable via context.fileName), ~/.gemini/settings.json & .gemini/settings.json, .gemini/skills/, .gemini/agents/, .toml custom commands, ~/.gemini/policies/*.toml",
+    "chaining": "Uses / commands, @ subagent/file forcing, and ! shell passthrough",
+    "shortcuts": [
+      {
+        "keys": "Shift + Tab",
+        "desc": "Cycle approval modes: default → auto_edit → plan"
+      },
+      {
+        "keys": "@subagent",
+        "desc": "Force routing to a specific built-in or custom subagent"
+      },
+      {
+        "keys": "!command",
+        "desc": "Shell passthrough mode directly inside Gemini CLI"
+      }
+    ],
+    "traps": [
+      "Free, Google AI Pro and Ultra accounts no longer work here — they moved to Antigravity CLI on June 18, 2026.",
+      "/chat save and /resume checkpoints are strictly scoped to the exact launch directory (~/.gemini/tmp/<project_hash>/).",
+      "approval-mode=yolo cannot be persisted in settings.json — CLI flag only (--approval-mode=yolo; --yolo is deprecated). It approves every tool call, so use it only in a sandbox with nothing sensitive in reach.",
+      "Not tuned for Gemini 4 or later models — Google points Gemini 4 users to Antigravity CLI."
+    ],
+    "updateCmds": [
+      "npm install -g @google/gemini-cli@latest",
+      "/about",
+      "gemini gemma status"
+    ],
+    "links": [
+      {
+        "label": "CLI Commands Reference",
+        "url": "https://geminicli.com/docs/reference/commands/"
+      },
+      {
+        "label": "Release Notes",
+        "url": "https://geminicli.com/docs/changelogs/"
+      },
+      {
+        "label": "GitHub Releases",
+        "url": "https://github.com/google-gemini/gemini-cli/releases"
+      },
+      {
+        "label": "Local Gemma Router Setup",
+        "url": "https://geminicli.com/docs/core/gemma-setup/"
+      }
+    ],
+    "lastVerified": "2026-12-31"
+  }
+}

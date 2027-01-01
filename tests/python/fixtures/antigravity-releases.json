@@ -1,0 +1,136 @@
+{
+  "latest": {
+    "cli": {
+      "version": "1.6.7",
+      "date": "2026-12-31",
+      "url": "/docs/changelog/?tab=cli#rel-cli-1.6.7",
+      "highlights": []
+    },
+    "hub": {
+      "version": "2.43.1",
+      "date": "2026-12-24",
+      "url": "/docs/changelog/?tab=app#rel-hub-2.43.1",
+      "highlights": []
+    },
+    "models": {
+      "version": "gemini-helium",
+      "date": "2026-12-18",
+      "url": "/docs/changelog/?tab=app#rel-models-gemini-helium",
+      "highlights": []
+    }
+  },
+  "releases": [
+    {
+      "product": "cli",
+      "version": "1.6.7",
+      "date": "2026-12-31",
+      "description": "Conversation cleanup filters, safer tool approvals, updated shortcuts, and bug fixes",
+      "isPatch": true,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 10,
+        "fixes": 48,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=cli#rel-cli-1.6.7"
+    },
+    {
+      "product": "cli",
+      "version": "1.6.6",
+      "date": "2026-12-30",
+      "description": "Faster startup, Remote Control WebRTC improvements, refined notifications, and CLI fixes.",
+      "isPatch": true,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 5,
+        "fixes": 50,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=cli#rel-cli-1.6.6"
+    },
+    {
+      "product": "cli",
+      "version": "1.6.5",
+      "date": "2026-12-29",
+      "description": "Faster streaming and /resume, model quota bucket metadata, and broad auth and remote fixes",
+      "isPatch": true,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 4,
+        "fixes": 52,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=cli#rel-cli-1.6.5"
+    },
+    {
+      "product": "hub",
+      "version": "2.43.1",
+      "date": "2026-12-24",
+      "description": "Restores the Language setting in Appearance for returning signed-in users.",
+      "isPatch": true,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 0,
+        "fixes": 1,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=app#rel-hub-2.43.1"
+    },
+    {
+      "product": "cli",
+      "version": "1.6.4",
+      "date": "2026-12-24",
+      "description": "Terminal title settings, headless session controls, prompt mouse support, and bug fixes",
+      "isPatch": true,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 15,
+        "fixes": 46,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=cli#rel-cli-1.6.4"
+    },
+    {
+      "product": "cli",
+      "version": "1.6.3",
+      "date": "2026-12-23",
+      "description": "Remote /diff support, improved conversation titles and errors, and TUI and Windows fixes",
+      "isPatch": true,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 4,
+        "fixes": 22,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=cli#rel-cli-1.6.3"
+    },
+    {
+      "product": "hub",
+      "version": "2.43.0",
+      "date": "2026-12-22",
+      "description": "Enhanced file viewer, custom themes, and Remote Agents on all personal plans",
+      "isPatch": false,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 15,
+        "fixes": 4,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=app#rel-hub-2.43.0"
+    },
+    {
+      "product": "cli",
+      "version": "1.6.2",
+      "date": "2026-12-22",
+      "description": "Remote rewind, parallel tool execution, plugin hook reviews, and broad CLI stability fixes",
+      "isPatch": true,
+      "isModelLaunch": false,
+      "changes": {
+        "improvements": 22,
+        "fixes": 67,
+        "patches": 0
+      },
+      "url": "/docs/changelog/?tab=cli#rel-cli-1.6.2"
+    }
+  ]
+}

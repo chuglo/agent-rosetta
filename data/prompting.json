@@ -1,0 +1,90 @@
+{
+  "verificationDomains": {
+    "research": {
+      "title": "Research & Synthesis",
+      "icon": "book-open",
+      "bullets": [
+        "Require the agent to open and cite the primary source URL + date next to every number, rule, or quote.",
+        "Explicitly instruct it to distinguish verified absence (\"checked X, not listed\") from unverified gaps.",
+        "End every research prompt with: \"Audit every claim against retrieved sources and close with an UNVERIFIED / GAPS line.\""
+      ]
+    },
+    "writing": {
+      "title": "Writing, Planning & Decisions",
+      "icon": "file-text",
+      "bullets": [
+        "Separate context (who the audience is, what decision is at stake) from constraints (length, tone, format) so the agent handles edge cases wisely.",
+        "Ask for concrete acceptance criteria: required trade-offs, upfront vs. recurring costs, explicit assumptions, and strongest counter-argument.",
+        "Use \"Give me three ways you could take this, with a 1-paragraph sample of each\" before committing to a full draft."
+      ]
+    },
+    "automation": {
+      "title": "Browser & Workflow Automation",
+      "icon": "workflow",
+      "bullets": [
+        "Enforce a 2-phase contract: Phase 1 gathers read-only state and shows the exact planned actions; Phase 2 executes only after approval.",
+        "Name connected systems/plugins explicitly (Drive, GitHub, Jira, browser) and specify observable post-conditions (read-back or screenshot).",
+        "Cap retry loops explicitly (e.g., \"Stop and report after 3 failed attempts\") and move zero-exception guardrails into hooks/approval policies."
+      ]
+    },
+    "coding": {
+      "title": "Software Engineering",
+      "icon": "code-xml",
+      "bullets": [
+        "Provide the exact test command, typecheck, linter, or browser assertion the agent must run and pass before declaring done.",
+        "Reference files verbatim via @path or piped terminal logs rather than paraphrasing errors.",
+        "Enforce non-negotiable rules deterministically via hooks (PreToolUse/Stop) or sandboxes rather than ALL-CAPS prompt text."
+      ]
+    }
+  },
+  "hygieneItems": [
+    {
+      "id": "w1",
+      "cadence": "Weekly (5–10 min)",
+      "title": "Run Antigravity changelog check",
+      "detail": "Run `agy changelog` (or `/changelog` in CLI) and scan for new slash commands, model routing updates, or quota changes."
+    },
+    {
+      "id": "w2",
+      "cadence": "Weekly (5–10 min)",
+      "title": "Run Claude Code changelog check",
+      "detail": "Run `/changelog` (v2.1.345+; `/release-notes` on older versions) and check `claude --version`; watch for effort/compaction changes or deprecated flags."
+    },
+    {
+      "id": "w3",
+      "cadence": "Weekly (5–10 min)",
+      "title": "Skim the Grok Build changelog feed",
+      "detail": "Add `grok.com/product/build/changelog/rss.xml` to your RSS reader for new modes, commands, or rule-loading changes. The old cursor.com feed misses TUI releases."
+    },
+    {
+      "id": "w4",
+      "cadence": "Weekly (5–10 min)",
+      "title": "Check OpenAI Codex & Gemini CLI GitHub Releases",
+      "detail": "Codex has no in-TUI `/release-notes` — skim top tags on `openai/codex/releases` and `google-gemini/gemini-cli/releases`."
+    },
+    {
+      "id": "w5",
+      "cadence": "Weekly (5–10 min)",
+      "title": "Filter strictly for 4 high-signal changes",
+      "detail": "Ignore hype; note only: (1) new slash commands/modes, (2) deprecated flags/keys, (3) model/effort defaults, (4) permission/sandbox shifts."
+    },
+    {
+      "id": "m1",
+      "cadence": "Monthly (15–30 min)",
+      "title": "Prune always-on instruction files",
+      "detail": "Trim `CLAUDE.md` (<200 lines), `AGENTS.md` (<32 KiB), and `.cursor/rules/*.mdc` (<500 lines each). Delete workarounds for older models."
+    },
+    {
+      "id": "m2",
+      "cadence": "Monthly (15–30 min)",
+      "title": "Promote repeated procedures into Skills",
+      "detail": "Move multi-step workflows out of global rules into on-demand `SKILL.md` files; move zero-exception guardrails into hooks."
+    },
+    {
+      "id": "m3",
+      "cadence": "Monthly (15–30 min)",
+      "title": "Audit automations & re-test effort defaults",
+      "detail": "Disable unused scheduled tasks/subscriptions and re-test `medium` vs `high` effort on 2–3 real coding & non-coding tasks after major model drops."
+    }
+  ]
+}

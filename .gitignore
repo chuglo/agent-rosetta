@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+node_modules/
+_site/
+data/upstream.json
+feed.xml
+.env*
+*.tmp

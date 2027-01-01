@@ -1,0 +1,119 @@
+name: Check upstream and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Off the hour, when GitHub is less likely to delay or drop scheduled runs.
+    - cron: "37 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      # A step stopped by its time limit may not have written its output.
+      upstream-failed: ${{ steps.upstream.outcome != 'success' || steps.upstream.outputs.failed }}
+      reports: ${{ steps.reports.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate data
+        run: python3 scripts/validate_data.py
+
+      - name: Check upstream
+        id: upstream
+        # The site works without upstream.json, so this must not stop a deploy.
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -u scripts/check_upstream.py
+          --out "$RUNNER_TEMP/upstream.json" --reports "$RUNNER_TEMP/reports.json"
+
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Assemble site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 scripts/assemble_site.py --out _site --upstream "$RUNNER_TEMP/upstream.json"
+          python3 scripts/generate_rss.py --out _site/feed.xml
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+      - name: Keep issue reports for the next job
+        id: reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: ${{ runner.temp }}/reports.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  issues:
+    needs: build
+    if: needs.build.outputs.reports != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: reports
+          # Outside the checkout, so an artifact can never replace the script that reads it.
+          path: ${{ runner.temp }}/reports
+
+      - name: Sync drift issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_issues.py "$RUNNER_TEMP/reports/reports.json"
+
+  # Fails the run, and so notifies the maintainer, without holding back the deploy.
+  upstream-health:
+    needs: build
+    if: github.event_name != 'push' && needs.build.outputs.upstream-failed != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::At least one upstream source could not be read. See the warnings on the build job."
+          exit 1

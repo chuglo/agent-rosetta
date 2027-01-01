@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Grok Build Changelog</title>
+    <link>https://grok.com/product/build/changelog</link>
+    <description>Release notes for Grok Build — the latest fixes, features, and improvements shipping to Grok Build.</description>
+    <language>en</language>
+    <atom:link href="https://grok.com/product/build/changelog/rss.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Grok Build 2.0.31</title>
+      <link>https://grok.com/product/build/changelog#v2.0.31</link>
+      <guid isPermaLink="true">https://grok.com/product/build/changelog#v2.0.31</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;&lt;li&gt;Turns wait out temporary model capacity errors automatically like rate limits instead of failing early&lt;/li&gt;&lt;li&gt;Skills in &lt;code&gt;[skills] paths&lt;/code&gt; and &lt;code&gt;~/.agents/skills&lt;/code&gt; stay available when a disabled or filtered &lt;code&gt;.claude/skills&lt;/code&gt; or &lt;code&gt;.cursor/skills&lt;/code&gt; folder also links to them&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Grok Build 2.0.30</title>
+      <link>https://grok.com/product/build/changelog#v2.0.30</link>
+      <guid isPermaLink="true">https://grok.com/product/build/changelog#v2.0.30</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;&lt;li&gt;Nested subagents show their messages and tool calls live in their own view, with approval prompts appearing in the right view and heading&lt;/li&gt;&lt;li&gt;Effort and mode can be set together (such as &lt;code&gt;/effort high cost&lt;/code&gt;) on models that support both, &lt;code&gt;--effort&lt;/code&gt; accepts model modes without overwriting an earlier selection, and modes can be selected after Speed or by name&lt;/li&gt;&lt;li&gt;Pull request links in chat show a status-colored icon for open, draft, merged, and closed pull requests&lt;/li&gt;&lt;li&gt;&lt;code&gt;/se</description>
+    </item>
+    <item>
+      <title>Computer Use on Windows, Slack channels in chat, and five new languages (Grok Build Desktop 3.36)</title>
+      <link>https://grok.com/product/build/changelog#desktop-v3.36</link>
+      <guid isPermaLink="true">https://grok.com/product/build/changelog#desktop-v3.36</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;h3&gt;New&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Computer Use works on Windows in your chats, not only in the editor. Agents can see and control your Windows apps as they do on macOS, typing text in one go, clicking without waiting for the pointer, and sending shortcuts through an app&amp;apos;s menus even when it&amp;apos;s in the background. In a cloud chat or Project, type @ to mention Computer Use when the cloud desktop can be controlled.&lt;/li&gt;&lt;li&gt;Type # in the message box to mention a Slack channel. The menu finds channels through your Slack plugin, including private channels and a </description>
+    </item>
+    <item>
+      <title>Grok Build for iOS 1.19.0</title>
+      <link>https://grok.com/product/build/changelog#ios-v1.19.0</link>
+      <guid isPermaLink="true">https://grok.com/product/build/changelog#ios-v1.19.0</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>&lt;ul&gt;&lt;li&gt;A Project&amp;apos;s chat shows a Tasks pill with the number of open tasks; tap it for the Project&amp;apos;s tracked tasks grouped by status&lt;/li&gt;&lt;li&gt;The Working pill in a Project&amp;apos;s chat shows working dots while workers run, and Input Needed when one needs you&lt;/li&gt;&lt;li&gt;Voice calls follow you to Project workers, confirm a task only after it&amp;apos;s sent, and say why when a new agent can&amp;apos;t start&lt;/li&gt;&lt;li&gt;When you or an admin has turned voice chat off, the app, Siri, and CarPlay no longer offer a voice call in the moments </description>
+    </item>
+    <item>
+      <title>Editing in Markdown Preview, replies to any block, and a new macOS icon (Grok Build Desktop 3.35)</title>
+      <link>https://grok.com/product/build/changelog#desktop-v3.35</link>
+      <guid isPermaLink="true">https://grok.com/product/build/changelog#desktop-v3.35</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;h3&gt;New&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Edit a local Markdown file right in its Preview, properties included. Front matter shows as a properties table above the body, changes stay unsaved until you save, and Undo works as it does in Source.&lt;/li&gt;&lt;li&gt;Markdown files draw equations, the way chats already do, and a price such as $5 stays plain text. Task lists use the app&amp;apos;s own checkboxes.&lt;/li&gt;&lt;li&gt;Reply to any part of a chat. Hover a code block, diagram or table and choose Reply to quote just that block, or choose Reply under a finished reply. Quoting an agent</description>
+    </item>
+  </channel>
+</rss>
