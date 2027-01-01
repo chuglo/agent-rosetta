@@ -46,7 +46,7 @@ function commandList(title, commands) {
   return `
     <div class="space-y-1">
       <p class="font-semibold">${title}</p>
-      <p class="flex flex-wrap gap-1">${commands.slice(0, MAX_LISTED).map(c => `<code class="mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 break-all">${esc(c)}</code>`).join('')}${extra > 0 ? `<span>and ${extra} more</span>` : ''}</p>
+      <p class="flex flex-wrap gap-1">${commands.slice(0, MAX_LISTED).map(c => `<code class="mono text-[11px] px-1.5 py-0.5 rounded-sm bg-slate-100 dark:bg-slate-800 break-all">${esc(c)}</code>`).join('')}${extra > 0 ? `<span>and ${extra} more</span>` : ''}</p>
     </div>`;
 }
 
@@ -76,12 +76,13 @@ export function renderHarnessStatus(harness, upstream, now) {
 
 export function renderUpstreamCheckNotice(upstream, now) {
   const check = upstreamCheck(upstream, now);
+  const size = 'w-4 h-4 shrink-0';
   const [tone, symbol, text] = !check.available
-    ? ['neutral', 'circle-help', 'The automatic upstream check is unavailable, so this page cannot tell whether newer releases exist. Use the primary links below.']
+    ? ['neutral', icon('circle-question-mark', size), 'The automatic upstream check is unavailable, so this page cannot tell whether newer releases exist. Use the primary links below.']
     : check.stale
-      ? ['warn', 'alert-triangle', `Upstream was last checked ${formatDate(check.checkedAt)}, ${check.days} days ago. The automatic check may have stopped, so newer releases may be missing here.`]
-      : ['neutral', 'radar', `Upstream last checked ${formatDate(check.checkedAt)}. A check compares versions and command names; it does not verify the descriptions.`];
-  return `<p class="flex items-start gap-2 text-xs rounded-xl border p-3 ${TONES[tone]}" data-check="${check.available ? (check.stale ? 'stale' : 'recent') : 'unavailable'}">${icon(symbol, 'w-4 h-4 shrink-0')}<span>${esc(text)}</span></p>`;
+      ? ['warn', icon('triangle-exclamation-point', size), `Upstream was last checked ${formatDate(check.checkedAt)}, ${check.days} days ago. The automatic check may have stopped, so newer releases may be missing here.`]
+      : ['neutral', icon('radar', size), `Upstream last checked ${formatDate(check.checkedAt)}. A check compares versions and command names; it does not verify the descriptions.`];
+  return `<p class="flex items-start gap-2 text-xs rounded-xl border p-3 ${TONES[tone]}" data-check="${check.available ? (check.stale ? 'stale' : 'recent') : 'unavailable'}">${symbol}<span>${esc(text)}</span></p>`;
 }
 
 export function badgeClasses(stale) {

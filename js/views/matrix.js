@@ -35,7 +35,7 @@ function matrixRow(harness, planContext) {
 
 function table(columns, rows) {
   return `
-    <div class="overflow-x-auto scrollbar-thin" tabindex="0" role="region" aria-label="${esc(columns[0])} table">
+    <div class="overflow-x-auto thin-scrollbar" tabindex="0" role="region" aria-label="${esc(columns[0])} table">
       <table class="${TABLE} min-w-[56rem]">
         <thead><tr class="${TABLE_HEAD}">${columns.map((c, i) => `<th scope="col" class="${cellClass(i, columns.length)} font-semibold">${esc(c)}</th>`).join('')}</tr></thead>
         <tbody class="${TABLE_BODY}">

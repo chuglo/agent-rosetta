@@ -68,6 +68,7 @@ python3 -m unittest discover -s tests/python
 npm ci
 npm test
 npm run build:css
+npm run vendor:lucide
 ```
 
-Commit `styles.css` if the last command changed it. The Python scripts use only the standard library.
+Commit `styles.css` and `js/vendor/` if the last two commands changed them. `styles.css` changes when classes change in `index.html`, `js/` or the `badgeClass` and `dotClass` fields of `harnesses.json`, not when other text in `data/` does. The Python scripts use only the standard library.

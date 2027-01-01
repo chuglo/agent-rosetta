@@ -10,10 +10,10 @@ const PILLAR_ICON_TONES = ['text-amber-500', 'text-blue-500', 'text-emerald-500'
 
 export function renderPromptingView({ prompting, nuances }, state) {
   return `
-    <section class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-sm">
+    <section class="bg-linear-to-r/srgb from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-xs">
       <div class="space-y-1 max-w-3xl">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">General-Purpose Agentic Prompting</span>
-        <h2 class="text-lg font-bold">Universal Pillars Across Research, Writing, Planning, Automation &amp; Code</h2>
+        <h2 class="text-lg font-bold mt-1">Universal Pillars Across Research, Writing, Planning, Automation &amp; Code</h2>
         <p class="text-xs sm:text-sm text-slate-300">Frontier harnesses fail for the same reasons whether you’re writing a strategy memo, running browser workflows, or shipping code: vague verification, bloated context, premature execution, and overlapping ownership.</p>
       </div>
     </section>
@@ -75,7 +75,7 @@ function renderFamilies({ title, subtitle, families, rows }) {
         <h3 class="text-base font-bold">${esc(title)}</h3>
         <p class="text-xs text-slate-500 dark:text-slate-400">${esc(subtitle)}</p>
       </div>
-      <div class="overflow-x-auto scrollbar-thin" tabindex="0" role="region" aria-label="Model family table">
+      <div class="overflow-x-auto thin-scrollbar" tabindex="0" role="region" aria-label="Model family table">
         <table class="${TABLE} min-w-[48rem]">
           <thead>
             <tr class="${TABLE_HEAD}">

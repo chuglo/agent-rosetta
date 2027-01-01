@@ -1,6 +1,6 @@
 import { esc, icon } from './dom.js';
 
-export const CARD = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm';
+export const CARD = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs';
 export const TABLE = 'w-full text-left border-collapse text-xs';
 export const TABLE_HEAD = 'border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400';
 export const TABLE_BODY = 'divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300';
@@ -27,11 +27,11 @@ export function emptyState(message) {
     <div class="${CARD} p-10 text-center space-y-2">
       ${icon('search-x', 'w-8 h-8 text-slate-400 mx-auto')}
       <p class="text-sm font-medium text-slate-700 dark:text-slate-300">${esc(message)}</p>
-      <button type="button" data-action="reset-filters" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700">Reset Filters</button>
+      <button type="button" data-action="reset-filters" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700">Reset Filters</button>
     </div>`;
 }
 
-export const TARGET_RING = 'ring-2 ring-indigo-500 focus:outline-none';
+export const TARGET_RING = 'ring-2 ring-indigo-500 focus:outline-hidden';
 
 export function harnessButtons(harnesses, items, selected) {
   const options = [

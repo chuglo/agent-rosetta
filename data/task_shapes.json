@@ -2,7 +2,7 @@
   {
     "id": "side-question",
     "label": "Quick side question (don’t pollute history)",
-    "icon": "message-circle-question",
+    "icon": "message-circle-question-mark",
     "summary": "Ask a clarifying question or look up a concept mid-task without interrupting active work or bloating the context window.",
     "picks": {
       "antigravity": {

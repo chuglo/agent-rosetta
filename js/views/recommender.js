@@ -47,7 +47,7 @@ function renderPick(harness, pick) {
   return `
     <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-700 space-y-1.5">
       <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${esc(harness.badgeClass)}">${esc(harness.short)}</span>
-      <div class="flex items-center justify-between gap-1 pt-1">
+      <div class="flex items-center justify-between gap-1 pt-2.5">
         <code class="mono text-xs font-bold text-slate-900 dark:text-white break-words min-w-0">${esc(pick.cmd)}</code>
         ${iconSuffices ? copyIconButton(commands[0], 'w-3 h-3') : ''}
       </div>

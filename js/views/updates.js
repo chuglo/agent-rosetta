@@ -66,11 +66,11 @@ function renderHygiene(items, checklist) {
 function renderHygieneItem(item, checked) {
   return `
     <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${checked ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800' : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:bg-slate-100/70 dark:hover:bg-slate-800'}">
-      <input type="checkbox" data-action="toggle-hygiene" data-val="${esc(item.id)}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
+      <input type="checkbox" data-action="toggle-hygiene" data-val="${esc(item.id)}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded-sm border-slate-300 text-emerald-600 focus:ring-emerald-500 shrink-0" />
       <span class="block space-y-0.5 min-w-0">
         <span class="flex items-center gap-2 flex-wrap">
           <span class="text-xs font-bold ${checked ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-white'}">${esc(item.title)}</span>
-          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${esc(item.cadence)}</span>
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${esc(item.cadence)}</span>
         </span>
         <span class="block text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${rich(item.detail)}</span>
       </span>

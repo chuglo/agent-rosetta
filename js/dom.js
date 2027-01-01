@@ -60,7 +60,7 @@ export function showToast(message) {
   const container = document.getElementById('toastContainer');
   container.innerHTML = `
     <div class="toast-enter pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white text-xs font-medium shadow-lg">
-      ${icon('check-circle-2', 'w-4 h-4 text-emerald-400 dark:text-white shrink-0')}
+      ${icon('circle-check', 'w-4 h-4 text-emerald-400 dark:text-white shrink-0')}
       <span>${esc(message)}</span>
     </div>`;
   drawIcons();

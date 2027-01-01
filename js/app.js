@@ -21,7 +21,7 @@ const VIEWS = {
 };
 
 const NAV_BASE = 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm whitespace-nowrap flex items-center gap-1.5 transition-colors';
-const NAV_ACTIVE = 'font-semibold bg-slate-900 text-white dark:bg-indigo-600 dark:text-white shadow-sm';
+const NAV_ACTIVE = 'font-semibold bg-slate-900 text-white dark:bg-indigo-600 dark:text-white shadow-xs';
 const NAV_IDLE = 'font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
 
 // Filters that are not part of the URL and could hide the card a link points to.

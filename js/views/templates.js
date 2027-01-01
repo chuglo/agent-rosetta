@@ -59,7 +59,7 @@ function renderMetaPrompting(modes, selected) {
             label: m.label,
             active: id === selected,
             classes: 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors',
-            activeClasses: 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm',
+            activeClasses: 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs',
             idleClasses: 'text-slate-600 dark:text-slate-400'
           })).join('')}
         </div>
@@ -88,6 +88,6 @@ function renderTemplate(t) {
         </button>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400">${esc(t.when)}</p>
-      <pre class="mono text-[11px] sm:text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 overflow-x-auto whitespace-pre-wrap text-slate-800 dark:text-slate-200 leading-relaxed">${esc(t.body)}</pre>
+      <pre class="mono text-[11px] sm:text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 overflow-x-auto whitespace-pre-wrap text-slate-800 dark:text-slate-200 leading-relaxed sm:leading-4">${esc(t.body)}</pre>
     </article>`;
 }

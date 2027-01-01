@@ -55,7 +55,7 @@ The workflows need no secrets.
 
 ```text
 index.html, js/, styles.css    the site; no framework or bundler
-tailwind.css                   source for styles.css
+tailwind.css, build-css.js     source for styles.css, and the script that builds it
 data/                          the catalog, plus what upstream looked like at the last review
 scripts/validate_data.py       checks data/ (scripts/validation/)
 scripts/check_upstream.py      compares upstream with the last review (scripts/upstream/)

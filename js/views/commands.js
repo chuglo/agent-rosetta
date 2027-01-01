@@ -36,7 +36,7 @@ function renderFilters({ harnesses, commands, matrix }, state, resultCount) {
           label: `${icon('star', 'w-3.5 h-3.5')}<span>Hidden Gems Only</span>`,
           active: state.hiddenGemsOnly,
           classes: 'px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 border transition-colors',
-          activeClasses: 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm',
+          activeClasses: 'bg-amber-500 text-slate-950 border-amber-500 shadow-xs',
           idleClasses: 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/50'
         })}
       </div>
@@ -59,7 +59,7 @@ function renderCard(command, harness, isTarget) {
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap min-w-0">
             <code class="mono text-sm font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md break-all">${esc(command.cmd)}</code>
-            ${command.gem ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${icon('star', 'w-2.5 h-2.5')}Gem</span>` : ''}
+            ${command.gem ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${icon('star', 'w-2.5 h-2.5')}Gem</span>` : ''}
           </div>
           ${copyIconButton(commandOnly(command.cmd))}
         </div>
@@ -67,7 +67,7 @@ function renderCard(command, harness, isTarget) {
           <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${esc(harness.badgeClass)}">${esc(harness.short)}</span>
           <span class="text-[11px] text-slate-500 dark:text-slate-400">${esc(command.surface)} · ${esc(command.tier)}</span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(command.desc)}</p>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed sm:leading-5">${esc(command.desc)}</p>
       </div>
       <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 flex items-start gap-1.5">
         ${icon('lightbulb', 'w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5')}
@@ -102,7 +102,7 @@ function renderSnapshot(h, upstream, now) {
           <ul class="space-y-1.5">
             ${h.shortcuts.map(s => `
               <li class="flex items-start gap-2">
-                <kbd class="mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">${esc(s.keys)}</kbd>
+                <kbd class="mono text-[11px] font-semibold px-1.5 py-0.5 rounded-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">${esc(s.keys)}</kbd>
                 <span class="text-slate-700 dark:text-slate-300">${esc(s.desc)}</span>
               </li>`).join('')}
           </ul>
@@ -112,7 +112,7 @@ function renderSnapshot(h, upstream, now) {
           <ul class="space-y-1.5">
             ${h.traps.map(t => `
               <li class="flex items-start gap-1.5 text-slate-700 dark:text-slate-300">
-                ${icon('alert-triangle', 'w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5')}
+                ${icon('triangle-exclamation-point', 'w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5')}
                 <span>${esc(t)}</span>
               </li>`).join('')}
           </ul>

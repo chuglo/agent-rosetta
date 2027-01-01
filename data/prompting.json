@@ -29,7 +29,7 @@
     },
     "coding": {
       "title": "Software Engineering",
-      "icon": "code-2",
+      "icon": "code-xml",
       "bullets": [
         "Provide the exact test command, typecheck, linter, or browser assertion the agent must run and pass before declaring done.",
         "Reference files verbatim via @path or piped terminal logs rather than paraphrasing errors.",

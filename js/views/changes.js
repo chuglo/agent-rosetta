@@ -25,10 +25,10 @@ export function filterChanges({ changes, harnesses }, state) {
 export function renderChangesView(data, state) {
   const results = filterChanges(data, state);
   return `
-    <section class="bg-gradient-to-r from-slate-900 to-emerald-950 text-white rounded-2xl p-5 shadow-sm">
+    <section class="bg-linear-to-r/srgb from-slate-900 to-emerald-950 text-white rounded-2xl p-5 shadow-xs">
       <div class="space-y-1 max-w-3xl">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">High-Signal Workflow Feed</span>
-        <h2 class="text-lg font-bold">Only What Actually Changes How You Work</h2>
+        <h2 class="text-lg font-bold mt-1">Only What Actually Changes How You Work</h2>
         <p class="text-xs sm:text-sm text-slate-300">Most release announcements change nothing about your day. This feed lists only the ones that replace an old habit, change a default, or alter how you operate a harness, each with its source.</p>
       </div>
     </section>
@@ -68,11 +68,11 @@ function renderChange(change, { harnesses, commands }, isTarget) {
       <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${esc(change.title)}</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
         <div class="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/25 border border-rose-200/80 dark:border-rose-900/60 space-y-1">
-          <h4 class="flex items-center gap-1.5 font-bold text-rose-700 dark:text-rose-300 uppercase tracking-wider text-[10px]">${icon('history', 'w-3.5 h-3.5')}Used to do</h4>
+          <h4 class="flex items-center gap-1.5 font-bold text-rose-700 dark:text-rose-300 uppercase tracking-wider text-[10px]">${icon('rotate-ccw-clock', 'w-3.5 h-3.5')}Used to do</h4>
           <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${esc(change.oldHabit)}</p>
         </div>
         <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/60 space-y-1">
-          <h4 class="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider text-[10px]">${icon('check-circle-2', 'w-3.5 h-3.5')}Do this instead</h4>
+          <h4 class="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider text-[10px]">${icon('circle-check', 'w-3.5 h-3.5')}Do this instead</h4>
           <p class="text-slate-800 dark:text-slate-200 font-medium leading-relaxed">${esc(change.newHabit)}</p>
         </div>
       </div>

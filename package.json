@@ -5,9 +5,12 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test \"tests/js/*.test.js\"",
-    "build:css": "tailwindcss -i tailwind.css -o styles.css"
+    "build:css": "node build-css.js",
+    "vendor:lucide": "cp node_modules/lucide/dist/umd/lucide.min.js js/vendor/lucide.min.js && cp node_modules/lucide/LICENSE js/vendor/lucide.LICENSE"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "@tailwindcss/cli": "4.3.5",
+    "lucide": "1.96.0",
+    "tailwindcss": "4.3.5"
   }
 }
