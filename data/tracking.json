@@ -1,0 +1,150 @@
+{
+  "antigravity": {
+    "products": [
+      {
+        "product": "hub",
+        "label": "App",
+        "source": "antigravity-releases",
+        "feedUrl": "https://antigravity.google/api/releases.json",
+        "url": "https://antigravity.google/docs/changelog/",
+        "reviewedVersion": "2.43.1"
+      },
+      {
+        "product": "cli",
+        "label": "CLI",
+        "source": "antigravity-releases",
+        "feedUrl": "https://antigravity.google/api/releases.json",
+        "changelogUrl": "https://raw.githubusercontent.com/google-antigravity/antigravity-cli/main/CHANGELOG.md",
+        "url": "https://antigravity.google/docs/changelog/",
+        "reviewedVersion": "1.6.7"
+      }
+    ],
+    "commandsUrl": "https://antigravity.google/docs/slash-commands/",
+    "commandSources": [
+      {
+        "type": "markdown-table",
+        "url": "https://antigravity.google/docs/slash-commands.md",
+        "minimum": 12
+      },
+      {
+        "type": "markdown-table",
+        "url": "https://antigravity.google/docs/cli/reference.md",
+        "minimum": 35
+      }
+    ]
+  },
+  "claude": {
+    "products": [
+      {
+        "product": "cli",
+        "label": "CLI",
+        "source": "github-release",
+        "repo": "anthropics/claude-code",
+        "tagPrefix": "v",
+        "changelogUrl": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "url": "https://github.com/anthropics/claude-code/releases",
+        "reviewedVersion": "2.1.358"
+      }
+    ],
+    "commandsUrl": "https://code.claude.com/docs/en/commands",
+    "commandSources": [
+      {
+        "type": "markdown-table",
+        "url": "https://code.claude.com/docs/en/commands.md",
+        "minimum": 90
+      }
+    ]
+  },
+  "codex": {
+    "products": [
+      {
+        "product": "cli",
+        "label": "CLI",
+        "source": "github-release",
+        "repo": "openai/codex",
+        "tagPrefix": "rust-v",
+        "url": "https://github.com/openai/codex/releases",
+        "reviewedVersion": "0.180.0"
+      }
+    ],
+    "commandsUrl": "https://learn.chatgpt.com/docs/developer-commands",
+    "commandSources": [
+      {
+        "type": "codex-enum",
+        "url": "https://raw.githubusercontent.com/openai/codex/rust-v{version}/codex-rs/tui/src/slash_command.rs",
+        "versionOf": "cli",
+        "minimum": 45
+      },
+      {
+        "type": "markdown-table",
+        "url": "https://learn.chatgpt.com/docs/developer-commands.md",
+        "minimum": 40
+      },
+      {
+        "type": "markdown-table",
+        "url": "https://learn.chatgpt.com/docs/reference/slash-commands.md",
+        "minimum": 20
+      }
+    ]
+  },
+  "cursor": {
+    "products": [
+      {
+        "product": "desktop",
+        "label": "Desktop",
+        "source": "rss",
+        "feedUrl": "https://grok.com/product/build/changelog/rss.xml",
+        "titlePattern": "Grok Build Desktop (\\d+(?:\\.\\d+)+)\\)?$",
+        "url": "https://grok.com/product/build/changelog",
+        "reviewedVersion": "3.36"
+      },
+      {
+        "product": "tui",
+        "label": "TUI",
+        "source": "rss",
+        "feedUrl": "https://grok.com/product/build/changelog/rss.xml",
+        "titlePattern": "^Grok Build (\\d+(?:\\.\\d+)+)$",
+        "url": "https://grok.com/product/build/changelog",
+        "reviewedVersion": "2.0.31"
+      }
+    ],
+    "commandsUrl": "https://docs.grok.com/build/modes-and-commands",
+    "commandSources": [
+      {
+        "type": "markdown-table",
+        "url": "https://docs.grok.com/build/modes-and-commands.md",
+        "minimum": 45
+      },
+      {
+        "type": "markdown-table",
+        "url": "https://docs.grok.com/build/agents-window/skills.md",
+        "minimum": 12
+      }
+    ]
+  },
+  "gemini-cli": {
+    "products": [
+      {
+        "product": "cli",
+        "label": "CLI",
+        "source": "github-release",
+        "repo": "google-gemini/gemini-cli",
+        "tagPrefix": "v",
+        "url": "https://github.com/google-gemini/gemini-cli/releases",
+        "reviewedVersion": "0.74.1"
+      }
+    ],
+    "commandsUrl": "https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md",
+    "commandSources": [
+      {
+        "type": "gemini-loader",
+        "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/v{version}/packages/cli/src/services/BuiltinCommandLoader.ts",
+        "versionOf": "cli",
+        "renames": {
+          "gemma-status": "gemma"
+        },
+        "minimum": 30
+      }
+    ]
+  }
+}

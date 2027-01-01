@@ -1,0 +1,256 @@
+[
+  {
+    "id": "side-question",
+    "label": "Quick side question (don’t pollute history)",
+    "icon": "message-circle-question",
+    "summary": "Ask a clarifying question or look up a concept mid-task without interrupting active work or bloating the context window.",
+    "picks": {
+      "antigravity": {
+        "cmd": "/btw <question>",
+        "note": "Answers in a fork, so nothing is added to your main conversation.",
+        "commands": [
+          "/btw"
+        ]
+      },
+      "claude": {
+        "cmd": "/btw <question>",
+        "note": "Side question isolated from main context.",
+        "commands": [
+          "/btw [question]"
+        ]
+      },
+      "codex": {
+        "cmd": "/side <question>",
+        "note": "Temporary side chat (alias /btw in the CLI).",
+        "commands": [
+          "/side [prompt]"
+        ]
+      },
+      "cursor": {
+        "cmd": "/btw <question>",
+        "note": "Side question in the TUI or Agents Window (alias /side in the Agents Window).",
+        "commands": [
+          "/btw"
+        ]
+      },
+      "gemini-cli": {
+        "cmd": "No side-question command",
+        "note": "Closest option: /chat save <tag>, ask your question, then /chat resume <tag>.",
+        "commands": []
+      }
+    }
+  },
+  {
+    "id": "focused-subtask",
+    "label": "Focused side task (research, browser check, summary)",
+    "icon": "compass",
+    "summary": "Delegate a bounded investigation, web check, or file audit so raw intermediate logs stay out of your main thread.",
+    "picks": {
+      "antigravity": {
+        "cmd": "@subagent or /browser",
+        "note": "Runs in background; reports back concise summary.",
+        "commands": [
+          "/browser"
+        ]
+      },
+      "claude": {
+        "cmd": "/deep-research, /subtask or a custom subagent",
+        "note": "/deep-research and custom subagents use their own context; /subtask inherits this conversation.",
+        "commands": [
+          "/deep-research <q>",
+          "/subtask <task>"
+        ]
+      },
+      "codex": {
+        "cmd": "Ask for a subagent (/subagents)",
+        "note": "Enabled by default across CLI, Desktop, IDE.",
+        "commands": [
+          "/subagents"
+        ]
+      },
+      "cursor": {
+        "cmd": "Subagent / @mention in Agent mode",
+        "note": "Delegate focused checks without cluttering main chat.",
+        "commands": []
+      },
+      "gemini-cli": {
+        "cmd": "@codebase_investigator or @generalist",
+        "note": "Built-in subagents; /agents lists the rest. The browser agent is off by default.",
+        "commands": [
+          "/agents"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard-problem",
+    "label": "Single hard, tangled problem (deep reasoning)",
+    "icon": "cpu",
+    "summary": "Deeply interdependent problem: nasty race condition, complex trade-off analysis, or high-stakes architecture decision.",
+    "picks": {
+      "antigravity": {
+        "cmd": "/boost <task>",
+        "note": "Paid plans: iterative implement → challenge → fix → spot-check.",
+        "commands": [
+          "/boost"
+        ]
+      },
+      "claude": {
+        "cmd": "/effort high (or xhigh/max) + /plan",
+        "note": "Opus 5.6 deep reasoning with explicit scoping.",
+        "commands": [
+          "/effort [level]",
+          "/plan [open|desc]"
+        ]
+      },
+      "codex": {
+        "cmd": "/model gpt-6.3-astra --reasoning=xhigh",
+        "note": "Extra High effort; use /persistent instead for multi-stage work.",
+        "commands": [
+          "/model [name]",
+          "/persistent"
+        ]
+      },
+      "cursor": {
+        "cmd": "/plan (Shift+Tab in the Agents Window) + frontier model",
+        "note": "Edit the plan before building. /best-of-n compares several models on the same task.",
+        "commands": [
+          "/plan",
+          "/best-of-n"
+        ]
+      },
+      "gemini-cli": {
+        "cmd": "/plan with an Auto model",
+        "note": "Plan Mode routes to a Pro model, then switches to Flash once you approve the plan.",
+        "commands": [
+          "/plan"
+        ]
+      }
+    }
+  },
+  {
+    "id": "parallel-tracks",
+    "label": "Broad work splitting cleanly across independent tracks",
+    "icon": "git-fork",
+    "summary": "Multiple non-overlapping modules, research angles, document sections, or batch audits that can run concurrently.",
+    "picks": {
+      "antigravity": {
+        "cmd": "/swarm <task> (or /run-workflow)",
+        "note": "Named workers + @verifier on shared board. Pair with Orchestrator model to save quota.",
+        "commands": [
+          "/swarm",
+          "/run-workflow"
+        ]
+      },
+      "claude": {
+        "cmd": "/batch <instruction>",
+        "note": "Splits into 5–30 units, each in an isolated Git worktree.",
+        "commands": [
+          "/batch <instruction>"
+        ]
+      },
+      "codex": {
+        "cmd": "/worktree or Ultra mode",
+        "note": "Managed Git worktrees for separate chats, or Ultra mode to split one task across subagents.",
+        "commands": [
+          "/worktree"
+        ]
+      },
+      "cursor": {
+        "cmd": "/multitask or parallel Cloud Agents",
+        "note": "Agents Window. Cloud Agents need Premium or higher.",
+        "commands": [
+          "/multitask"
+        ]
+      },
+      "gemini-cli": {
+        "cmd": "gemini --worktree <name>",
+        "note": "Experimental and off by default. Starts one isolated session per track; you coordinate them.",
+        "commands": []
+      }
+    }
+  },
+  {
+    "id": "multi-day",
+    "label": "Multi-milestone / multi-day project or migration",
+    "icon": "milestone",
+    "summary": "Large-scale migration, simulation, deep multi-part report, or multi-stage build needing milestone review gates.",
+    "picks": {
+      "antigravity": {
+        "cmd": "/teamwork <goal>",
+        "note": "Paid plans: Phase 1 scoping interview → exclusive ownership + Critic/Auditor gates.",
+        "commands": [
+          "/teamwork"
+        ]
+      },
+      "claude": {
+        "cmd": "Agent Teams + /goal + /background",
+        "note": "Agent Teams are experimental, CLI-only and off by default (set CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1). Shared task list, direct peer messaging, TaskCompleted hooks.",
+        "commands": [
+          "/goal [condition]",
+          "/background [prompt]"
+        ]
+      },
+      "codex": {
+        "cmd": "/persistent or Codex Cloud (codex --cloud)",
+        "note": "Persistent mode works through stages in one chat; a cloud workspace keeps running when your laptop sleeps.",
+        "commands": [
+          "/persistent"
+        ]
+      },
+      "cursor": {
+        "cmd": "Long-running Cloud Agents + Subscriptions, or /goal",
+        "note": "Holds goals across long sessions and wakes on events. Premium or higher.",
+        "commands": [
+          "/goal"
+        ]
+      },
+      "gemini-cli": {
+        "cmd": "No built-in multi-day mode",
+        "note": "Nothing comparable is documented. Split the work into sessions and commit between milestones.",
+        "commands": []
+      }
+    }
+  },
+  {
+    "id": "recurring-automation",
+    "label": "Recurring background task or scheduled digest",
+    "icon": "clock",
+    "summary": "Daily/weekly changelog sweeps, PR/issue triage, recurring research updates, or scheduled workspace checks.",
+    "picks": {
+      "antigravity": {
+        "cmd": "/automation or /schedule \"<cron>\"",
+        "note": "Managed in Automations tab (App/Web) or in-thread cron.",
+        "commands": [
+          "/automation",
+          "/schedule"
+        ]
+      },
+      "claude": {
+        "cmd": "/schedule (cloud) or /loop [interval]",
+        "note": "Cloud scheduled tasks run with your laptop closed; /loop needs an open session and expires after 30 days.",
+        "commands": [
+          "/schedule [description]",
+          "/loop [interval] [prompt]"
+        ]
+      },
+      "codex": {
+        "cmd": "Scheduled Tasks (Desktop App / Web)",
+        "note": "Recurring on Desktop/Web; event-triggered on Web/Mobile only (use gpt-6.2-sol).",
+        "commands": []
+      },
+      "cursor": {
+        "cmd": "/automate or cursor.com/automations",
+        "note": "Schedule or event triggers, across several repos or none. Premium or higher.",
+        "commands": [
+          "/automate"
+        ]
+      },
+      "gemini-cli": {
+        "cmd": "gemini -p \"<prompt>\" from cron or CI",
+        "note": "No built-in scheduler; headless mode lets your own scheduler run it. Headless runs deny any tool that would ask for approval: allow the ones you need with rules in ~/.gemini/policies/*.toml, not yolo mode.",
+        "commands": []
+      }
+    }
+  }
+]

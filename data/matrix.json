@@ -1,0 +1,30 @@
+{
+  "categories": {
+    "multi-agent": "Multi-Agent & Automation",
+    "planning": "Planning & Review",
+    "context": "Context & Session",
+    "customization": "Rules, Skills & Import",
+    "config-updates": "Models, Config & Updates"
+  },
+  "signals": {
+    "habit-shift": "Habit Shifts",
+    "default-change": "Default Changes",
+    "deprecation": "Deprecations",
+    "watch-out": "Watch-Outs & Migrations"
+  },
+  "templateCategories": {
+    "planning": "Planning",
+    "research": "Research",
+    "multi-agent": "Multi-Agent",
+    "review": "Adversarial Review",
+    "automation": "Automation",
+    "hygiene": "Rule Hygiene"
+  },
+  "planContext": {
+    "antigravity": ["/plan", "/grill-me", "/compact", "/btw"],
+    "claude": ["/plan", "/clear", "/compact", "/btw"],
+    "codex": ["/plan", "/clear", "/compact", "/side"],
+    "cursor": ["/plan", "/compact", "/btw", "/new"],
+    "gemini-cli": ["/plan", "/clear", "/compress", "/memory"]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "orchestration": {
+    "title": "Google Antigravity: Subagents vs. /boost vs. /swarm vs. /teamwork vs. Orchestrator",
+    "subtitle": "How Google Antigravity’s orchestration modes differ on coordination, verification, and quota.",
+    "proTip": "Pro tip: Pair Orchestrator + /swarm for big jobs",
+    "columns": ["Pattern", "Best For", "Coordination & Isolation", "Verification", "Horizon & Tier"],
+    "rows": [
+      ["Orchestrator", "Daily multi-step work in one chat", "Auto-routes planner (Neon/Carbon/Opus 5.5) + executor (Helium/Hydrogen) in one session", "Single-session checks; ~24% less quota & ~19% faster vs Carbon", "Single turn · Pro/Ultra/Ent"],
+      ["Subagents", "Focused side research, browser checks, test runs", "Background helper reports to parent; workspace: inherit, branch (worktree), or share", "Parent agent checks reply", "Sec–min · All plans"],
+      ["/boost", "Single hard bug, race condition, algorithm, complex conflict", "3-phase pipeline: DeepCoder/Investigator → implement/challenge/fix", "Workers actively try to break prior attempts + real tests", "Sec–hrs · Paid plans"],
+      ["/swarm", "Broad tasks splitting cleanly across independent files/tracks", "Coordinator + named workers on 1 shared board (@mentions); idle sleeps free", "Dedicated @verifier reviews diffs & runs tests", "Min–hrs · All plans (Preview)"],
+      ["/teamwork", "Multi-milestone projects, repo migrations, simulations, deep research", "Phase 1 scoping interview → Sentinel + Orchestrator in ~/teamwork_projects/", "Independent Critic, Challenger, Auditor & Success Auditor gates", "Hrs–days · Paid plans"]
+    ]
+  },
+  "pillars": [
+    {
+      "title": "Context & Rule Hygiene",
+      "icon": "sparkles",
+      "items": [
+        "**Fresh vs. Compact:** Run `/clear` (`/new` in Grok Build) when switching topics; use `/compact` only within one long task.",
+        "**Keep always-on files lean:** `CLAUDE.md` under 200 lines; `AGENTS.md` under 32 KiB (Codex’s default cap); `.cursor/rules/*.mdc` under 500 lines.",
+        "**Skills over global rules:** Put repeatable multi-step SOPs in on-demand `SKILL.md` files (critical instructions near the top).",
+        "**Context ≠ Constraints:** Explain *who* the work is for and *why* so the agent handles edge cases cleanly."
+      ]
+    },
+    {
+      "title": "Plan-Before-Execute",
+      "icon": "clipboard-list",
+      "items": [
+        "**Delegate the approach:** Specify outcome, sources, constraints, and quality rubric—let the agent propose steps.",
+        "**Interview first:** Use `/grill-me` → `/plan` (Antigravity), `/plan` (the other harnesses), or ask it to interview you one question at a time.",
+        "**Edit the plan, not the wreckage:** If output drifts, rewind and fix the spec rather than patching in chat.",
+        "**Deterministic guardrails:** Move zero-exception rules out of prompts into hooks, approval policies, or sandboxes."
+      ]
+    },
+    {
+      "title": "Parallel Ownership Boundaries",
+      "icon": "shield-check",
+      "items": [
+        "**Exclusive write targets:** Give every parallel worker its own folder, output file, section, or Git worktree—never share write targets.",
+        "**Read-only verifiers:** Assign a dedicated verifier (e.g., Antigravity’s `@verifier`) to audit diffs, citations, and contracts without rewriting worker outputs.",
+        "**Freeze shared contracts:** State schemas, rubrics, and definitions up front so parallel tracks stitch together cleanly."
+      ]
+    }
+  ],
+  "modelFamilies": {
+    "title": "Model-Family Prompting Nuances (Claude vs. Gemini vs. OpenAI)",
+    "subtitle": "Phrasing and structure habits per model family.",
+    "families": [
+      { "label": "Claude (Code / Cowork)", "tone": "amber" },
+      { "label": "Gemini (commands: Antigravity only)", "tone": "blue" },
+      { "label": "OpenAI (Codex / GPT-6)", "tone": "emerald" }
+    ],
+    "rows": [
+      {
+        "dimension": "Structure",
+        "cells": [
+          "XML tags strongly recommended (`<context>`, `<instructions>`, 3–5 `<example>` blocks).",
+          "XML or Markdown—pick one consistently. For long docs/notes, put all source material first and query at the end (\"Based on the above…\").",
+          "4-part contract: **Goal**, **Context**, **Constraints**, **Done when**. Checklist framing keeps long runs grounded."
+        ]
+      },
+      {
+        "dimension": "Tone & Over-Prompting",
+        "cells": [
+          "Drop ALL-CAPS `MUST/IMPORTANT` and \"think hard.\" Explain *why* a rule exists instead.",
+          "Be direct; skip polite padding. Defaults to concise answers—explicitly ask if you want expansive prose. Avoid vague negatives.",
+          "Eliminate ambiguous action verbs. Specify exact observable behavior, output format, and explicit tool/source boundaries."
+        ]
+      },
+      {
+        "dimension": "Effort / Thinking",
+        "cells": [
+          "Use `/effort` (default `medium`); `low` suits quick exchanges. Remove redundant \"verify before finishing\" prompts on Opus 5.",
+          "Match pattern to complexity: standard turn → `/boost` (hard problem) → `/swarm` (parallel) → `/teamwork` (multi-milestone). Gemini CLI has none of these three commands.",
+          "Low (quick), Medium (general), High (multi-source), Extra High (architecture/planning), plus Max and Ultra on supported models. Cap retry loops (e.g., 3 max)."
+        ]
+      },
+      {
+        "dimension": "Delegation",
+        "cells": [
+          "Hand log-heavy research to a subagent, which works in its own context window. Use `/batch` to split a large change across Git worktrees.",
+          "Name connected systems/plugins explicitly; ask for a plan before sending/editing/sharing. Interrupt early with `Esc`, then `/rewind`.",
+          "Give it a crisp ticket or contract. Headless loops run in the cloud with `codex exec --cloud`."
+        ]
+      }
+    ]
+  },
+  "metaPrompting": {
+    "same-model": [
+      {
+        "title": "Scoping & Requirements Interviews",
+        "body": "Stay in the active harness when the workspace context is already loaded. Use `/grill-me → /plan` (Antigravity) or *\"Before you start, ask me everything you need to know to get this right.\"*"
+      },
+      {
+        "title": "In-Chat Prompt Tightening",
+        "body": "Use *\"Make this a power prompt: [draft]\"* directly in chat. Anthropic retired its Console Workbench prompt generator on Aug 17, 2026."
+      },
+      {
+        "title": "Self-Refining Rules & Skills",
+        "body": "After correcting an agent mid-session, use `/learn` (Antigravity), `/create-rule` (Grok Build Agents Window), or `/memory` (Claude Code) while the failure context is still fresh."
+      }
+    ],
+    "cross-model": [
+      {
+        "title": "Plan/Spec Grilling → Executor Handoff",
+        "body": "Use a top reasoning model to interrogate your goal and write a tight `SPEC.md` (research brief, decision matrix, or design doc), then hand that contract to a fast/cost-effective harness to execute."
+      },
+      {
+        "title": "Adversarial Review (Break Blind Spots)",
+        "body": "Same-family models share correlated blind spots. Pass drafts, memos, or diffs to a **different** model family to audit citations, expose unstated assumptions, and find counter-arguments."
+      },
+      {
+        "title": "Parallel Multi-Model Comparison",
+        "body": "On ambiguous creative, strategic, or architectural work, run the identical brief across 2–3 models side by side (e.g., `/best-of-n` in Grok Build’s Agents Window) to compare framing and trade-offs."
+      }
+    ]
+  }
+}

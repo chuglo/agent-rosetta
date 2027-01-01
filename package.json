@@ -1,0 +1,13 @@
+{
+  "name": "agent-rosetta",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/js/*.test.js\"",
+    "build:css": "tailwindcss -i tailwind.css -o styles.css"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
