@@ -8,6 +8,6 @@
     "build:css": "tailwindcss -i tailwind.css -o styles.css"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "tailwindcss": "4.3.5"
   }
 }
